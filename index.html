@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bus 68 – Gévezé Mairie</title>
+  <style>
+    :root{
+      --bg1:#f7f9ff;
+      --bg2:#fff7f3;
+      --ink:#0f172a;
+      --muted:#475569;
+      --card:#ffffff;
+      --stroke:rgba(15,23,42,.10);
+      --shadow: 0 10px 30px rgba(15,23,42,.08);
+      --accent:#2563eb;      /* bleu doux */
+      --accent2:#f97316;     /* orange doux */
+      --ok:#16a34a;
+      --danger:#b00020;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: Arial, system-ui, sans-serif;
+      color:var(--ink);
+      background: radial-gradient(1200px 700px at 10% 0%, var(--bg1), transparent 60%),
+                  radial-gradient(1200px 700px at 90% 0%, var(--bg2), transparent 60%),
+                  #ffffff;
+    }
+
+    /* Bandeau haut */
+    header{
+      padding: 22px 34px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+      border-bottom:1px solid var(--stroke);
+      background: rgba(255,255,255,.75);
+      backdrop-filter: blur(6px);
+    }
+
+    .titlewrap{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      min-width:0;
+    }
+
+    .badge{
+      min-width:84px;
+      height:64px;
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+      font-size:34px;
+      color:#fff;
+      background: linear-gradient(135deg, var(--accent), #60a5fa);
+      box-shadow: var(--shadow);
+    }
+
+    h1{
+      margin:0;
+      font-size:46px;
+      line-height:1.05;
+      letter-spacing:0.2px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .sub{
+      margin-top:6px;
+      font-size:22px;
+      color:var(--muted);
+    }
+
+    .meta{
+      text-align:right;
+      min-width:260px;
+    }
+    .clock{
+      font-size:52px;
+      font-weight:900;
+      margin:0;
+      line-height:1;
+    }
+    .updated{
+      margin-top:10px;
+      font-size:20px;
+      color:var(--muted);
+    }
+
+    main{ padding: 22px 34px 34px; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:22px;
+    }
+
+    .panel{
+      background: rgba(255,255,255,.75);
+      border: 1px solid var(--stroke);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      min-height: 620px;
+    }
+
+    .panelhead{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom: 14px;
+    }
+
+    .panel h2{
+      margin:0;
+      font-size:34px;
+      letter-spacing:0.2px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .pill{
+      font-size:18px;
+      font-weight:800;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--stroke);
+      color:var(--muted);
+      background: rgba(255,255,255,.8);
+      white-space:nowrap;
+    }
+
+    .list{ display:flex; flex-direction:column; gap:14px; }
+
+    .row{
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      box-shadow: 0 6px 14px rgba(15,23,42,.06);
+    }
+
+    .left{
+      display:flex;
+      align-items:baseline;
+      gap:14px;
+      min-width:0;
+    }
+
+    .time{
+      font-size:44px;
+      font-weight:900;
+      letter-spacing:0.5px;
+      white-space:nowrap;
+    }
+
+    .dest{
+      font-size:34px;
+      font-weight:800;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      max-width: 520px;
+    }
+
+    .in{
+      font-size:26px;
+      font-weight:900;
+      white-space:nowrap;
+      color:var(--muted);
+    }
+
+    /* Remplace l'ancien .next et supprime .next::before */
+.next{
+  border: 3px solid rgba(37,99,235,.35);
+  box-shadow: 0 12px 24px rgba(37,99,235,.10);
+}
+.next .in{
+  position: relative;
+  padding-right: 0;
+}
+.next .in::before{
+  content:"PROCHAIN";
+  display:inline-block;
+  margin-right: 10px;
+  transform: translateY(-2px);
+  font-size: 16px;
+  font-weight: 900;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(96,165,250,.14));
+  border: 1px solid rgba(37,99,235,.25);
+  color:#1e40af;
+  letter-spacing:0.6px;
+}
+
+    /* 2ème colonne légèrement différente */
+    .panel.geveze .badge2{
+      background: linear-gradient(135deg, var(--accent2), #fdba74);
+      color:#fff;
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:900;
+      font-size:18px;
+      box-shadow: 0 10px 18px rgba(249,115,22,.18);
+    }
+    .panel.rennes .badge2{
+      background: linear-gradient(135deg, var(--accent), #60a5fa);
+      color:#fff;
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:900;
+      font-size:18px;
+      box-shadow: 0 10px 18px rgba(37,99,235,.18);
+    }
+
+    .statusbar{
+      margin-top:18px;
+      font-size:20px;
+      color:var(--muted);
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      padding: 10px 6px 0;
+    }
+    .ok{ color: var(--ok); font-weight:900; }
+    .error{ color: var(--danger); font-weight:900; }
+
+    @media (min-width: 1500px){
+      h1{ font-size:56px; }
+      .clock{ font-size:60px; }
+      .panel h2{ font-size:38px; }
+      .time{ font-size:52px; }
+      .dest{ font-size:40px; max-width: 660px; }
+      .in{ font-size:30px; }
+      .panel{ min-height: 700px; }
+      .badge{ min-width:94px; height:70px; font-size:38px; }
+    }
+
+    @media (max-width: 1000px){
+      .grid{ grid-template-columns: 1fr; }
+      .meta{ text-align:left; }
+      header{ align-items:flex-start; }
+      h1{ white-space:normal; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="titlewrap">
+      <div class="badge">68</div>
+      <div style="min-width:0">
+        <h1>Gévezé Mairie</h1>
+        <div class="sub">Prochains passages en temps réel</div>
+      </div>
+    </div>
+
+    <div class="meta">
+      <p class="clock" id="clock">--:--</p>
+      <div class="updated" id="updated">Mise à jour : —</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <section class="panel rennes">
+        <div class="panelhead">
+          <h2>🚌 Direction Rennes</h2>
+          <div class="badge2">Vers Rennes</div>
+        </div>
+        <div class="list" id="toRennes"></div>
+      </section>
+
+      <section class="panel geveze">
+        <div class="panelhead">
+          <h2>🚌 Direction Gévezé</h2>
+          <div class="badge2">Vers Gévezé</div>
+        </div>
+        <div class="list" id="toGeveze"></div>
+      </section>
+    </div>
+
+    <div class="statusbar">
+      <div id="status">Chargement…</div>
+      <div id="net"></div>
+    </div>
+  </main>
+
+  <script>
+    const API_URL =
+      "https://data.explore.star.fr/api/explore/v2.1/catalog/datasets/tco-bus-circulation-passages-tr/records" +
+      "?limit=20&refine=nomcourtligne%3A%2268%22&refine=nomarret%3A%22G%C3%A9vez%C3%A9%20Mairie%22";
+
+    const REFRESH_MS = 15000;
+    const MAX_PER_DIR = 4;
+
+    function pad2(n){ return String(n).padStart(2, "0"); }
+    function setClock(){
+      const d = new Date();
+      document.getElementById("clock").textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+    function fmtHHMM(iso){
+      const d = new Date(iso);
+      return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+    function minsTo(iso){
+      const now = new Date();
+      const t = new Date(iso);
+      return Math.max(0, Math.round((t - now) / 60000));
+    }
+
+    function normalizeRecords(data){
+      const arr = data.results || data.records || [];
+      return arr.map(x => x.record?.fields || x.fields || x);
+    }
+
+    // Ajustés à ton dataset (d'après ce qui sort chez toi)
+    function pickDest(f){ return f.destination || f.destinationlibelle || "Destination"; }
+    function pickTime(f){ return f.depart || f.heuredepart || f.passage || f.arrivee || f.horaire; }
+
+    function isToRennes(destText){
+      return (destText || "").toLowerCase().includes("rennes");
+    }
+
+    function renderList(containerId, items){
+      const el = document.getElementById(containerId);
+      if(items.length === 0){
+        el.innerHTML = `<div class="row"><div class="dest">Aucun passage annoncé</div></div>`;
+        return;
+      }
+
+      el.innerHTML = items.map((it, idx) => `
+        <div class="row ${idx === 0 ? "next" : ""}">
+          <div class="left">
+            <div class="time">${it.hhmm}</div>
+            <div class="dest">${it.dest}</div>
+          </div>
+          <div class="in">Dans ${it.mins} min</div>
+        </div>
+      `).join("");
+    }
+
+    async function load(){
+      const status = document.getElementById("status");
+      const updated = document.getElementById("updated");
+
+      try{
+        status.textContent = "Mise à jour en cours…";
+
+        const res = await fetch(API_URL, { headers: { "Accept": "application/json" }});
+        if(!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const data = await res.json();
+        const records = normalizeRecords(data);
+        const now = new Date();
+
+        const cleaned = records
+          .map(f => {
+            const iso = pickTime(f);
+            const dest = pickDest(f);
+            if(!iso) return null;
+            const t = new Date(iso);
+            if(isNaN(t.getTime())) return null;
+            if(t <= now) return null;
+            return { iso, t, hhmm: fmtHHMM(iso), mins: minsTo(iso), dest };
+          })
+          .filter(Boolean)
+          .sort((a,b) => a.t - b.t);
+
+        const toRennes = cleaned.filter(x => isToRennes(x.dest)).slice(0, MAX_PER_DIR);
+        const toGeveze = cleaned.filter(x => !isToRennes(x.dest)).slice(0, MAX_PER_DIR);
+
+        renderList("toRennes", toRennes);
+        renderList("toGeveze", toGeveze);
+
+        const d = new Date();
+        updated.textContent = `Mise à jour : ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+        status.innerHTML = `<span class="ok">● Service OK</span>`;
+
+      } catch(e){
+        status.innerHTML = `<span class="error">● Connexion impossible – vérifiez Internet</span>`;
+      }
+    }
+
+    function updateNet(){
+      const el = document.getElementById("net");
+      const ok = navigator.onLine;
+      el.innerHTML = ok ? `<span class="ok">● Réseau OK</span>` : `<span class="error">● Réseau hors ligne</span>`;
+    }
+
+    setClock();
+    updateNet();
+    load();
+
+    setInterval(setClock, 1000);
+    setInterval(load, REFRESH_MS);
+    window.addEventListener("online", updateNet);
+    window.addEventListener("offline", updateNet);
+  </script>
+</body>
+</html>

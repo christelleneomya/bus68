@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Bus 68 – Gévezé Mairie</title>
   <style>
     :root{
@@ -13,29 +13,49 @@
       --card:#ffffff;
       --stroke:rgba(15,23,42,.10);
       --shadow: 0 10px 30px rgba(15,23,42,.08);
-      --accent:#2563eb;      /* bleu doux */
-      --accent2:#f97316;     /* orange doux */
+      --accent:#2563eb;
+      --accent2:#f97316;
       --ok:#16a34a;
       --danger:#b00020;
+
+      /* Hauteurs/paddings calibrés pour du 1920x1080 */
+      --page-pad-x: 24px;
+      --page-pad-y: 16px;
+      --header-h: 126px;
+      --status-h: 42px;
+      --gap: 16px;
+      --panel-pad: 14px;
+      --row-pad-y: 12px;
+      --row-pad-x: 14px;
     }
 
     *{ box-sizing:border-box; }
-    body{
+
+    html, body{
+      width:100%;
+      height:100%;
       margin:0;
+      overflow:hidden; /* évite qu'un dépassement soit coupé par scroll invisible */
       font-family: Arial, system-ui, sans-serif;
       color:var(--ink);
-      background: radial-gradient(1200px 700px at 10% 0%, var(--bg1), transparent 60%),
-                  radial-gradient(1200px 700px at 90% 0%, var(--bg2), transparent 60%),
-                  #ffffff;
+      background:
+        radial-gradient(1200px 700px at 10% 0%, var(--bg1), transparent 60%),
+        radial-gradient(1200px 700px at 90% 0%, var(--bg2), transparent 60%),
+        #ffffff;
     }
 
-    /* Bandeau haut */
+    body{
+      display:grid;
+      grid-template-rows: var(--header-h) 1fr;
+    }
+
     header{
-      padding: 22px 34px;
+      min-height:0;
+      padding: 14px var(--page-pad-x);
       display:flex;
       align-items:center;
       justify-content:space-between;
-      gap:24px;
+      gap:20px;
       border-bottom:1px solid var(--stroke);
       background: rgba(255,255,255,.75);
       backdrop-filter: blur(6px);
@@ -44,27 +64,30 @@
     .titlewrap{
       display:flex;
       align-items:center;
-      gap:16px;
+      gap:14px;
       min-width:0;
+      overflow:hidden;
     }
 
     .badge{
-      min-width:84px;
-      height:64px;
-      border-radius:18px;
+      width:72px;
+      min-width:72px;
+      height:56px;
+      border-radius:16px;
       display:flex;
       align-items:center;
       justify-content:center;
       font-weight:900;
-      font-size:34px;
+      font-size:30px;
       color:#fff;
       background: linear-gradient(135deg, var(--accent), #60a5fa);
       box-shadow: var(--shadow);
+      flex:0 0 auto;
     }
 
     h1{
       margin:0;
-      font-size:46px;
+      font-size: clamp(30px, 2.2vw, 42px);
       line-height:1.05;
       letter-spacing:0.2px;
       white-space:nowrap;
@@ -73,65 +96,90 @@
     }
 
     .sub{
-      margin-top:6px;
-      font-size:22px;
+      margin-top:4px;
+      font-size: clamp(16px, 1.1vw, 21px);
       color:var(--muted);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
     }
 
     .meta{
       text-align:right;
-      min-width:260px;
+      min-width:220px;
+      flex:0 0 auto;
     }
+
     .clock{
-      font-size:52px;
+      font-size: clamp(34px, 2.8vw, 50px);
       font-weight:900;
       margin:0;
       line-height:1;
     }
+
     .updated{
-      margin-top:10px;
-      font-size:20px;
+      margin-top:8px;
+      font-size: clamp(15px, 1vw, 19px);
       color:var(--muted);
+      white-space:nowrap;
     }
 
-    main{ padding: 22px 34px 34px; }
+    main{
+      min-height:0;
+      padding: var(--page-pad-y) var(--page-pad-x);
+      display:grid;
+      grid-template-rows: 1fr var(--status-h);
+      gap: 10px;
+      overflow:hidden;
+    }
 
     .grid{
+      min-height:0;
       display:grid;
       grid-template-columns: 1fr 1fr;
-      gap:22px;
+      gap: var(--gap);
+      overflow:hidden;
     }
 
     .panel{
+      min-height:0;
+      height:100%;
       background: rgba(255,255,255,.75);
       border: 1px solid var(--stroke);
-      border-radius: 22px;
-      padding: 18px;
+      border-radius: 20px;
+      padding: var(--panel-pad);
       box-shadow: var(--shadow);
-      min-height: 620px;
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
     }
 
     .panelhead{
       display:flex;
       align-items:center;
       justify-content:space-between;
-      gap:12px;
-      margin-bottom: 14px;
+      gap:10px;
+      margin-bottom: 10px;
+      flex:0 0 auto;
     }
 
     .panel h2{
       margin:0;
-      font-size:34px;
+      font-size: clamp(24px, 1.7vw, 32px);
       letter-spacing:0.2px;
       display:flex;
       align-items:center;
-      gap:10px;
+      gap:8px;
+      min-width:0;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
     }
 
     .pill{
-      font-size:18px;
+      font-size:16px;
       font-weight:800;
-      padding:8px 12px;
+      padding:7px 11px;
       border-radius:999px;
       border:1px solid var(--stroke);
       color:var(--muted);
@@ -139,123 +187,199 @@
       white-space:nowrap;
     }
 
-    .list{ display:flex; flex-direction:column; gap:14px; }
+    .list{
+      min-height:0;
+      flex:1 1 auto;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      overflow:hidden;
+      justify-content:flex-start;
+    }
 
     .row{
       background: var(--card);
       border: 1px solid var(--stroke);
-      border-radius: 18px;
-      padding: 14px 16px;
+      border-radius: 16px;
+      padding: var(--row-pad-y) var(--row-pad-x);
       display:flex;
       align-items:center;
       justify-content:space-between;
-      gap:14px;
+      gap:12px;
       box-shadow: 0 6px 14px rgba(15,23,42,.06);
+      min-height:0;
     }
 
     .left{
       display:flex;
       align-items:baseline;
-      gap:14px;
+      gap:12px;
       min-width:0;
+      overflow:hidden;
+      flex:1 1 auto;
     }
 
     .time{
-      font-size:44px;
+      font-size: clamp(32px, 2.2vw, 42px);
       font-weight:900;
-      letter-spacing:0.5px;
+      letter-spacing:0.3px;
       white-space:nowrap;
+      flex:0 0 auto;
     }
 
     .dest{
-      font-size:34px;
+      font-size: clamp(24px, 1.8vw, 32px);
       font-weight:800;
+      min-width:0;
       white-space:nowrap;
       overflow:hidden;
       text-overflow:ellipsis;
-      max-width: 520px;
+      flex:1 1 auto;
+      max-width:none;
     }
 
     .in{
-      font-size:26px;
+      font-size: clamp(20px, 1.35vw, 25px);
       font-weight:900;
       white-space:nowrap;
       color:var(--muted);
+      flex:0 0 auto;
     }
 
-    /* Remplace l'ancien .next et supprime .next::before */
-.next{
-  border: 3px solid rgba(37,99,235,.35);
-  box-shadow: 0 12px 24px rgba(37,99,235,.10);
-}
-.next .in{
-  position: relative;
-  padding-right: 0;
-}
-.next .in::before{
-  content:"PROCHAIN";
-  display:inline-block;
-  margin-right: 10px;
-  transform: translateY(-2px);
-  font-size: 16px;
-  font-weight: 900;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(96,165,250,.14));
-  border: 1px solid rgba(37,99,235,.25);
-  color:#1e40af;
-  letter-spacing:0.6px;
-}
+    .next{
+      border: 3px solid rgba(37,99,235,.35);
+      box-shadow: 0 12px 24px rgba(37,99,235,.10);
+    }
 
-    /* 2ème colonne légèrement différente */
+    .next .in{
+      position: relative;
+      padding-right: 0;
+    }
+
+    .next .in::before{
+      content:"PROCHAIN";
+      display:inline-block;
+      margin-right: 8px;
+      transform: translateY(-1px);
+      font-size: 13px;
+      font-weight: 900;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(96,165,250,.14));
+      border: 1px solid rgba(37,99,235,.25);
+      color:#1e40af;
+      letter-spacing:0.5px;
+      vertical-align:middle;
+    }
+
+    .panel.geveze .badge2,
+    .panel.rennes .badge2{
+      color:#fff;
+      padding:7px 11px;
+      border-radius:999px;
+      font-weight:900;
+      font-size:16px;
+      white-space:nowrap;
+      flex:0 0 auto;
+    }
+
     .panel.geveze .badge2{
       background: linear-gradient(135deg, var(--accent2), #fdba74);
-      color:#fff;
-      padding:8px 12px;
-      border-radius:999px;
-      font-weight:900;
-      font-size:18px;
       box-shadow: 0 10px 18px rgba(249,115,22,.18);
     }
+
     .panel.rennes .badge2{
       background: linear-gradient(135deg, var(--accent), #60a5fa);
-      color:#fff;
-      padding:8px 12px;
-      border-radius:999px;
-      font-weight:900;
-      font-size:18px;
       box-shadow: 0 10px 18px rgba(37,99,235,.18);
     }
 
     .statusbar{
-      margin-top:18px;
-      font-size:20px;
+      min-height:0;
+      font-size: clamp(15px, 1vw, 18px);
       color:var(--muted);
       display:flex;
+      align-items:center;
       justify-content:space-between;
       gap:16px;
-      flex-wrap:wrap;
-      padding: 10px 6px 0;
+      flex-wrap:nowrap;
+      overflow:hidden;
+      padding: 0 4px;
     }
+
+    .statusbar > div{
+      min-width:0;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
     .ok{ color: var(--ok); font-weight:900; }
     .error{ color: var(--danger); font-weight:900; }
 
+    /* Évite de grossir encore plus sur grands écrans */
     @media (min-width: 1500px){
-      h1{ font-size:56px; }
-      .clock{ font-size:60px; }
-      .panel h2{ font-size:38px; }
-      .time{ font-size:52px; }
-      .dest{ font-size:40px; max-width: 660px; }
-      .in{ font-size:30px; }
-      .panel{ min-height: 700px; }
-      .badge{ min-width:94px; height:70px; font-size:38px; }
+      h1{ font-size:42px; }
+      .clock{ font-size:50px; }
+      .panel h2{ font-size:32px; }
+      .time{ font-size:42px; }
+      .dest{ font-size:32px; }
+      .in{ font-size:25px; }
+      .badge{ width:72px; height:56px; font-size:30px; }
+    }
+
+    /* Version plus compacte si jamais l’écran ou le navigateur rogne encore */
+    @media (max-height: 980px){
+      :root{
+        --header-h: 112px;
+        --page-pad-y: 12px;
+        --gap: 12px;
+        --panel-pad: 12px;
+        --row-pad-y: 10px;
+        --row-pad-x: 12px;
+      }
+
+      .badge{ width:66px; min-width:66px; height:52px; font-size:28px; }
+      h1{ font-size:34px; }
+      .sub{ font-size:16px; }
+      .clock{ font-size:40px; }
+      .panel h2{ font-size:26px; }
+      .time{ font-size:34px; }
+      .dest{ font-size:26px; }
+      .in{ font-size:20px; }
     }
 
     @media (max-width: 1000px){
-      .grid{ grid-template-columns: 1fr; }
-      .meta{ text-align:left; }
-      header{ align-items:flex-start; }
-      h1{ white-space:normal; }
+      body{
+        overflow:auto;
+        grid-template-rows: auto 1fr;
+      }
+
+      .grid{
+        grid-template-columns: 1fr;
+      }
+
+      .meta{
+        text-align:left;
+      }
+
+      header{
+        align-items:flex-start;
+      }
+
+      h1{
+        white-space:normal;
+      }
+
+      main{
+        grid-template-rows: auto auto;
+        overflow:visible;
+      }
+
+      .panel,
+      .grid,
+      .list{
+        overflow:visible;
+      }
     }
   </style>
 </head>
@@ -310,14 +434,17 @@
     const MAX_PER_DIR = 4;
 
     function pad2(n){ return String(n).padStart(2, "0"); }
+
     function setClock(){
       const d = new Date();
       document.getElementById("clock").textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
     }
+
     function fmtHHMM(iso){
       const d = new Date(iso);
       return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
     }
+
     function minsTo(iso){
       const now = new Date();
       const t = new Date(iso);
@@ -329,9 +456,13 @@
       return arr.map(x => x.record?.fields || x.fields || x);
     }
 
-    // Ajustés à ton dataset (d'après ce qui sort chez toi)
-    function pickDest(f){ return f.destination || f.destinationlibelle || "Destination"; }
-    function pickTime(f){ return f.depart || f.heuredepart || f.passage || f.arrivee || f.horaire; }
+    function pickDest(f){
+      return f.destination || f.destinationlibelle || "Destination";
+    }
+
+    function pickTime(f){
+      return f.depart || f.heuredepart || f.passage || f.arrivee || f.horaire;
+    }
 
     function isToRennes(destText){
       return (destText || "").toLowerCase().includes("rennes");
@@ -339,6 +470,7 @@
 
     function renderList(containerId, items){
       const el = document.getElementById(containerId);
+
       if(items.length === 0){
         el.innerHTML = `<div class="row"><div class="dest">Aucun passage annoncé</div></div>`;
         return;
@@ -362,7 +494,10 @@
       try{
         status.textContent = "Mise à jour en cours…";
 
-        const res = await fetch(API_URL, { headers: { "Accept": "application/json" }});
+        const res = await fetch(API_URL, {
+          headers: { "Accept": "application/json" }
+        });
+
         if(!res.ok) throw new Error(`HTTP ${res.status}`);
 
         const data = await res.json();
@@ -374,16 +509,29 @@
             const iso = pickTime(f);
             const dest = pickDest(f);
             if(!iso) return null;
+
             const t = new Date(iso);
             if(isNaN(t.getTime())) return null;
             if(t <= now) return null;
-            return { iso, t, hhmm: fmtHHMM(iso), mins: minsTo(iso), dest };
+
+            return {
+              iso,
+              t,
+              hhmm: fmtHHMM(iso),
+              mins: minsTo(iso),
+              dest
+            };
           })
           .filter(Boolean)
           .sort((a,b) => a.t - b.t);
 
-        const toRennes = cleaned.filter(x => isToRennes(x.dest)).slice(0, MAX_PER_DIR);
-        const toGeveze = cleaned.filter(x => !isToRennes(x.dest)).slice(0, MAX_PER_DIR);
+        const toRennes = cleaned
+          .filter(x => isToRennes(x.dest))
+          .slice(0, MAX_PER_DIR);
+
+        const toGeveze = cleaned
+          .filter(x => !isToRennes(x.dest))
+          .slice(0, MAX_PER_DIR);
 
         renderList("toRennes", toRennes);
         renderList("toGeveze", toGeveze);
@@ -391,7 +539,6 @@
         const d = new Date();
         updated.textContent = `Mise à jour : ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
         status.innerHTML = `<span class="ok">● Service OK</span>`;
-
       } catch(e){
         status.innerHTML = `<span class="error">● Connexion impossible – vérifiez Internet</span>`;
       }
@@ -400,7 +547,9 @@
     function updateNet(){
       const el = document.getElementById("net");
       const ok = navigator.onLine;
-      el.innerHTML = ok ? `<span class="ok">● Réseau OK</span>` : `<span class="error">● Réseau hors ligne</span>`;
+      el.innerHTML = ok
+        ? `<span class="ok">● Réseau OK</span>`
+        : `<span class="error">● Réseau hors ligne</span>`;
     }
 
     setClock();
@@ -409,6 +558,7 @@
 
     setInterval(setClock, 1000);
     setInterval(load, REFRESH_MS);
+
     window.addEventListener("online", updateNet);
     window.addEventListener("offline", updateNet);
   </script>
